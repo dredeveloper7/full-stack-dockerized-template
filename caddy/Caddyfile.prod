@@ -1,0 +1,32 @@
+# Production Caddyfile with HTTPS
+# Replace example.com with your actual domain
+example.com {
+    # Reverse proxy API requests to backend
+    handle /api/* {
+        reverse_proxy backend:8000
+    }
+
+    # All other requests go to Next.js frontend
+    handle {
+        reverse_proxy frontend:3000
+    }
+}
+
+# HTTP to HTTPS redirect
+http://example.com {
+    redir https://{host}{uri} permanent
+}
+
+# For local testing without domain (development)
+:80 {
+    # Reverse proxy API requests to backend
+    handle /api/* {
+        reverse_proxy backend:8000
+    }
+
+    # All other requests go to Next.js frontend
+    handle {
+        reverse_proxy frontend:3000
+    }
+}
+
